@@ -9,6 +9,8 @@ import {
   Lock,
   Cpu,
   ShieldCheck,
+  UserSearch,
+  BarChart3,
 } from 'lucide-react'
 
 import YeiFinanceReport from './reports/YeiFinanceReport'
@@ -19,12 +21,14 @@ const LazyHeroSingle = lazy(() => import('./hero-cards/HeroPreview').then(m => (
 const LazyHeroGallery = lazy(() => import('./HeroGallery').then(m => ({ default: m.HeroGallery })))
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   CRYPTO FORENSICS TOOLKIT - V3
-   Red-Teaming Improvements Applied:
-   - SEO: H1 with primary keyword, Schema.org JSON-LD
-   - Accessibility: focus-visible states, ARIA labels, improved contrast
-   - Conversion: Enhanced social proof, urgency triggers
-   - Security: rel="noopener noreferrer" standardized
+   CRYPTO FORENSICS TOOLKIT - V4
+   Full content rewrite:
+   - Hero hierarchy fix (brand > subtitle)
+   - Pain section, Advantage section, Analyst section added
+   - Track Record expanded to 20 cases
+   - Deliverables expanded to 4
+   - FAQ expanded to 11
+   - Section numbering updated
 ════════════════════════════════════════════════════════════════════════════ */
 
 /* ─── SEO: Schema.org JSON-LD Injection ─── */
@@ -225,6 +229,31 @@ function SkipLink() {
   )
 }
 
+/* ─── Track Record Data ─── */
+
+const TRACK_RECORD = [
+  { name: 'Bybit', type: 'Lazarus', amount: '$1.5B', finding: '10,000 ETH × 41 均一分散パターン（新TTP）', date: '2025.02', report: null },
+  { name: 'WazirX', type: 'Lazarus', amount: '$235M', finding: 'マルチシグ署名インターフェース侵害', date: '2024.07', report: null },
+  { name: 'Euler Finance', type: 'Recovery', amount: '$197M', finding: '23日で100%返還 — 交渉プロセス全解析', date: '2023.03', report: null },
+  { name: 'Poloniex', type: 'Lazarus', amount: '$130M', finding: 'ETH/BTC/TRX 3チェーン同時攻撃', date: '2023.11', report: null },
+  { name: 'Orbit Chain', type: 'Lazarus', amount: '$81.5M', finding: 'ブリッジ署名者キー侵害', date: '2023.12', report: null },
+  { name: 'Curve Finance', type: 'DeFi', amount: '$70M', finding: 'MEVボットが$52M救出 — ホワイトハットMEV', date: '2023.07', report: null },
+  { name: 'Munchables', type: 'Recovery', amount: '$62M', finding: '内部犯行 → コミュニティ圧力で100%返還', date: '2024.03', report: null },
+  { name: 'Radiant Capital', type: 'Lazarus', amount: '$50M', finding: 'マルウェアで署名デバイス侵害', date: '2024.10', report: null },
+  { name: 'Infini', type: 'Exotic', amount: '$49.5M', finding: '元開発者が管理者権限を保持し全額流出', date: '2025.02', report: null },
+  { name: 'KyberSwap', type: 'Exotic', amount: '$48M', finding: '史上初のプロトコル所有権要求型攻撃', date: '2023.11', report: null },
+  { name: 'Hedgey Finance', type: 'DeFi', amount: '$44.7M', finding: 'atInverseBrah クラスター接続', date: '2024.04', report: null },
+  { name: 'Stake.com', type: 'Lazarus', amount: '$41M', finding: 'FBI確認済み Lazarus 帰属', date: '2023.09', report: null },
+  { name: 'Penpie', type: 'DeFi', amount: '$27M', finding: '6ヶ月前のリハーサルTX発見', date: '2024.09', report: null },
+  { name: 'UwU Lend', type: 'DeFi', amount: '$23M', finding: 'マルチステップオラクル操作', date: '2024.06', report: null },
+  { name: 'Sonne Finance', type: 'DeFi', amount: '$20M', finding: 'CompoundV2フォーク空マーケット攻撃', date: '2024.05', report: null },
+  { name: 'Abracadabra', type: 'DeFi', amount: '$13M', finding: 'TC制裁解除4日後の実行タイミング', date: '2025.03', report: '/reports/abracadabra' },
+  { name: 'Prisma Finance', type: 'Recovery', amount: '$12M', finding: '「ホワイトハット」主張とTC入金の矛盾', date: '2024.03', report: null },
+  { name: 'Seneca', type: 'Recovery', amount: '$6.4M', finding: '自称バウンティ20%留保の法的論点', date: '2024.02', report: null },
+  { name: '1inch', type: 'Recovery', amount: '$5M', finding: '90%返還 + $450Kバウンティ交渉', date: '2024.03', report: null },
+  { name: 'Yei Finance', type: 'DeFi', amount: '$2.4M', finding: 'シリアルエクスプロイター5+件/$20M+接続', date: '2024.12', report: '/reports/yei-finance' },
+] as const
+
 /* ─── Main Home Page ─── */
 
 function MainHomePage() {
@@ -329,24 +358,30 @@ function MainHomePage() {
                 </span>
               </div>
 
-              {/* V3: H1 with primary keyword for SEO */}
               <h1
                 id="hero-heading"
                 className="font-light text-white leading-[1.05] tracking-tight mb-10 md:mb-16 font-noto"
-                style={{ fontSize: 'clamp(2.2rem, 5vw, 4.5rem)' }}
               >
                 <div className="overflow-hidden">
                   <span
                     className="block translate-y-full animate-slide-up"
-                    style={{ animationDelay: '0.1s' }}
+                    style={{ animationDelay: '0.1s', fontSize: 'clamp(2rem, 4.5vw, 4rem)' }}
                   >
-                    ブロックチェーンフォレンジック調査
+                    <strong>ブロックチェーン</strong>
                   </span>
                 </div>
                 <div className="overflow-hidden">
                   <span
                     className="block translate-y-full animate-slide-up"
-                    style={{ animationDelay: '0.3s' }}
+                    style={{ animationDelay: '0.2s', fontSize: 'clamp(2rem, 4.5vw, 4rem)' }}
+                  >
+                    <strong>フォレンジック調査</strong>
+                  </span>
+                </div>
+                <div className="overflow-hidden">
+                  <span
+                    className="block translate-y-full animate-slide-up text-white/50"
+                    style={{ animationDelay: '0.4s', fontSize: 'clamp(1.5rem, 3vw, 2.8rem)' }}
                   >
                     匿名の攻撃者を
                   </span>
@@ -354,24 +389,34 @@ function MainHomePage() {
                 <div className="overflow-hidden">
                   <span
                     className="block translate-y-full animate-slide-up text-white/50 italic"
-                    style={{ animationDelay: '0.5s' }}
+                    style={{ animationDelay: '0.6s', fontSize: 'clamp(1.5rem, 3vw, 2.8rem)' }}
                   >
-                    特定し、法的に追い詰める
+                    特定し、法的に追い詰める。
                   </span>
                 </div>
               </h1>
 
-              <div className="flex flex-col md:flex-row items-start md:items-end gap-12 border-l border-white/10 pl-8 ml-2">
-                <p className="max-w-md text-lg text-white/70 font-light leading-relaxed">
-                  独立系ブロックチェーンフォレンジック調査。TXの癖、バッチサイズの認知、端数移動のタイミングから、攻撃者の「人間性」を再構成し、開示請求テンプレート付きで納品。
+              <div className="border-l border-white/10 pl-8 ml-2 space-y-8">
+                <p className="max-w-lg text-lg text-white/70 font-light leading-relaxed">
+                  Chainalysis や TRM Labs のレポートだけでは「次に誰に開示請求すべきか」がわからない。攻撃者のタイムゾーン・認知パターン・CEX 接点まで特定し、開示請求テンプレート付きの証拠パッケージとして納品。全案件 NDA 対応。初回相談は無料です。
                 </p>
-                <a
-                  href="#contact"
-                  className="h-14 px-8 border border-white/20 text-[10px] font-mono uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
-                  aria-label="お問い合わせフォームへ移動"
-                >
-                  Establish_Contact
-                </a>
+                <div className="flex flex-col sm:flex-row items-start gap-4">
+                  <a
+                    href="#contact"
+                    className="h-14 px-8 border border-white/20 text-[10px] font-mono uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                    aria-label="無料相談フォームへ移動"
+                  >
+                    無料で相談する
+                    <ArrowRight size={14} className="ml-3" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="#evidence"
+                    className="h-14 px-8 border border-white/10 text-[10px] font-mono uppercase tracking-widest text-white/60 hover:text-white hover:border-white/30 transition-all flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                    aria-label="調査実績セクションへ移動"
+                  >
+                    調査実績を見る
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -407,7 +452,71 @@ function MainHomePage() {
           ))}
         </section>
 
-        {/* ═══ SECTION 1: METHODOLOGY (hover → 3D structure) ═══ */}
+        {/* ═══ SECTION 01: CHALLENGES (Pain) ═══ */}
+        <section
+          className="py-40 border-t border-white/5"
+          aria-labelledby="challenges-heading"
+        >
+          <div className="space-y-4 mb-16">
+            <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
+              01_Challenges
+            </h2>
+            <h3
+              id="challenges-heading"
+              className="text-4xl md:text-5xl text-white font-light tracking-tighter font-noto"
+            >
+              追跡の断絶。証拠の不備。停滞する回収。
+            </h3>
+            <p className="text-white/55 text-sm font-light max-w-2xl leading-relaxed">
+              暗号資産の盗難・エクスプロイト案件を受任した法律事務所が直面する、3つの構造的な壁。
+            </p>
+          </div>
+
+          <div className="space-y-px bg-white/5 border border-white/5 overflow-hidden">
+            {[
+              {
+                num: '01',
+                title: 'ツールの出力と法的アクションが接続しない',
+                detail:
+                  'Chainalysis の資金フロー図は手元にある。しかし「誰が」「どの法域で」「どの CEX に開示請求すべきか」の判断材料が不足している。ツールは "Unknown" と表示するだけで、その先のブラックボックスを解析しない。弁護士が必要としているのはフロー図ではなく、開示請求先の具体名・根拠となるオンチェーンデータ・すぐ送れるテンプレートです。',
+              },
+              {
+                num: '02',
+                title: '攻撃者が匿名のまま、人間に辿り着けない',
+                detail:
+                  'Tornado Cash やブリッジで資金が分散され、追跡が途切れた。商用ツールでは「ミキサーに入った」で分析が終わる。しかし取引データには「誰が」を示す痕跡が残っている — TX のタイミング、バッチサイズの癖、微小な端数、CEX への deposit。行動心理学的な分析がなければ、アドレスの先にいる人間には辿り着けません。',
+              },
+              {
+                num: '03',
+                title: '時間を失えば、証拠が消える',
+                detail:
+                  'CertiK、Halborn、SlowMist — いずれも 2〜4 週間のキュー待ち。その間に攻撃者は資金を移動し続ける。CEX のログ保持期間には限りがあり、ブリッジの流動性プールは変動し、ミキサーの出金タイミングは追跡困難になっていく。暗号資産フォレンジックは時間との勝負であり、大手ファームのキューに並ぶ余裕はありません。',
+              },
+            ].map((item) => (
+              <div
+                key={item.num}
+                className="group bg-[#020202] p-10 hover:bg-white/[0.02] transition-colors"
+                tabIndex={0}
+              >
+                <div className="flex gap-8 md:gap-12">
+                  <span className="text-[9px] font-mono text-white/35 pt-1 shrink-0">
+                    {item.num}
+                  </span>
+                  <div>
+                    <h4 className="text-xl text-white/80 group-hover:text-white group-focus:text-white transition-colors mb-3 tracking-tight font-noto">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm text-white/55 max-w-xl font-light leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══ SECTION 02: PROCESS (Methodology) ═══ */}
         <section
           id="process"
           className="py-40 border-t border-white/5"
@@ -416,19 +525,18 @@ function MainHomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             <div className="lg:col-span-4 space-y-8">
               <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
-                01_Methodology
+                02_Process
               </h2>
               <h3
                 id="methodology-heading"
                 className="text-4xl text-white font-light tracking-tight font-noto"
               >
-                「事実」を法的武器に変える、
+                ご依頼から
                 <br />
-                独自のトリアージ。
+                納品まで
               </h3>
               <p className="text-white/60 text-sm font-light leading-relaxed">
-                Chainalysis や TRM Labs が "Unknown"
-                と表示するアドレスの先。そこが調査官の主戦場です。
+                守秘義務契約 (NDA) 締結後、以下の 4 ステップで調査を進めます。案件の規模・緊急度に応じてスコープを調整。初回相談は無料です。
               </p>
             </div>
 
@@ -436,25 +544,32 @@ function MainHomePage() {
               <div className="space-y-px bg-white/5 border border-white/5 overflow-hidden">
                 {[
                   {
-                    id: 'TX_BEHAVIOR',
-                    icon: <Cpu size={18} aria-hidden="true" />,
-                    title: '認知パターン解析',
-                    detail:
-                      'TX時系列からタイムゾーン推定。変動係数(CV)でヒューマン/ボット分類。バッチサイズ認知パターンをプロファイリング。',
-                  },
-                  {
-                    id: 'CEX_LINK',
+                    id: 'HEARING',
                     icon: <Search size={18} aria-hidden="true" />,
-                    title: 'CEX/KYC 接点特定',
+                    title: '01 — ヒアリング',
                     detail:
-                      'ミキサー通過後の「静かなデポジット」から実名口座とのリンケージを検出。Yei Finance: block 21,852,793 で KuCoin KYC を捕捉。',
+                      'NDA 締結。インシデント概要、関連アドレス、既存分析の確認。調査スコープを合意し、見積を 24h 以内に提示。初回相談は無料 — ここで「調査する価値があるか」を率直にお伝えします。',
                   },
                   {
-                    id: 'LEGAL_PACK',
-                    icon: <Lock size={18} aria-hidden="true" />,
-                    title: '法的有効性の検証',
+                    id: 'FUND_TRACE',
+                    icon: <Cpu size={18} aria-hidden="true" />,
+                    title: '02 — 資金追跡',
                     detail:
-                      'SHA256ハッシュ保全。UTCタイムスタンプ。方法論文書化で第三者再現可能。弁護士がそのまま法廷で提出できる品質。',
+                      'クロスチェーン資金フロー再構成。Ethereum、Arbitrum、Base、Optimism 対応。ブリッジデコード、ミキサー分析。全 API レスポンスを SHA256 + UTC タイムスタンプで保全。',
+                  },
+                  {
+                    id: 'PROFILING',
+                    icon: <UserSearch size={18} aria-hidden="true" />,
+                    title: '03 — プロファイリング',
+                    detail:
+                      'TX 時系列からタイムゾーン推定。変動係数 (CV) でヒューマン/ボット分類。バッチサイズ認知パターン。CEX deposit 痕跡、ENS、クロスインシデント相関。',
+                  },
+                  {
+                    id: 'DELIVERY',
+                    icon: <Lock size={18} aria-hidden="true" />,
+                    title: '04 — レポート納品',
+                    detail:
+                      '信頼度レーティング付き調査レポート (35〜40+ ページ)。回収可能性トリアージ。CEX・ブリッジ・ミキサー宛の開示請求テンプレートをセットで納品。',
                   },
                 ].map((item, idx) => (
                   <div
@@ -494,7 +609,7 @@ function MainHomePage() {
           </div>
         </section>
 
-        {/* ═══ SECTION 2: TRACK RECORD (flat rows, no cards) ═══ */}
+        {/* ═══ SECTION 03: TRACK RECORD ═══ */}
         <section
           id="evidence"
           className="py-40 border-t border-white/5"
@@ -503,7 +618,7 @@ function MainHomePage() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-8">
             <div className="space-y-4">
               <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
-                02_Track_Record
+                03_Track_Record
               </h2>
               <h3
                 id="track-record-heading"
@@ -513,24 +628,17 @@ function MainHomePage() {
               </h3>
             </div>
             <span className="text-[10px] font-mono text-white/35 uppercase tracking-widest">
-              Verified_Analysis_Only — 2024-2026
+              Verified_Analysis_Only — 2023-2026
             </span>
           </div>
 
           <div className="space-y-px bg-white/5 border border-white/5">
-            {[
-              { name: 'Bybit', type: 'Lazarus Group', amount: '$1.5B', finding: '10,000 ETH × 41 均一分散 — 新TTP', date: '2025.02', report: null },
-              { name: 'Euler Finance', type: 'Full Recovery', amount: '$197M', finding: '23日で100%返還 — 交渉プロセス全解析', date: '2023.03', report: null },
-              { name: 'Curve Finance', type: 'MEV Rescue', amount: '$70M', finding: 'MEVボットが$52M救出 — ホワイトハットMEV', date: '2023.07', report: null },
-              { name: 'Abracadabra', type: 'Obfuscation', amount: '$13M', finding: 'TC制裁解除4日後のタイミング相関', date: '2025.03', report: '/reports/abracadabra' },
-              { name: 'Yei Finance', type: 'Serial Exploit', amount: '$2.4M', finding: 'KuCoin KYC リンケージ — subpoena直結', date: '2024.12', report: '/reports/yei-finance' },
-            ].map((c) => (
+            {TRACK_RECORD.map((c) => (
               <article
                 key={c.name}
                 className="group bg-[#020202] p-5 md:p-8 hover:bg-white/[0.02] transition-all"
                 tabIndex={0}
               >
-                {/* Mobile: stacked */}
                 <div className="flex items-baseline justify-between mb-1 md:mb-0">
                   <div className="flex items-baseline gap-3">
                     {c.report ? (
@@ -564,7 +672,7 @@ function MainHomePage() {
             全20事例 ($2.6B+) の詳細分析は note.com マガジンで連載中
           </p>
 
-          {/* V3: Enhanced CTA Banner after Results */}
+          {/* Enhanced CTA Banner after Results */}
           <div className="mt-16 py-12 border border-white/10 text-center bg-white/[0.01]">
             <div className="flex items-center justify-center gap-2 mb-4">
               <ShieldCheck size={20} className="text-white/60" aria-hidden="true" />
@@ -588,7 +696,7 @@ function MainHomePage() {
           </div>
         </section>
 
-        {/* ═══ SECTION 3: DELIVERABLES (flat 2-col, no cards) ═══ */}
+        {/* ═══ SECTION 04: DELIVERABLES ═══ */}
         <section
           className="py-40 border-t border-white/5"
           aria-labelledby="deliverables-heading"
@@ -596,48 +704,136 @@ function MainHomePage() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
             <div className="space-y-4">
               <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
-                03_Deliverables
+                04_Deliverables
               </h2>
               <h3
                 id="deliverables-heading"
-                className="text-6xl text-white font-light tracking-tighter italic font-noto"
+                className="text-5xl text-white font-light tracking-tighter font-noto"
               >
-                The Package.
+                「事実」を法的武器に変える。
               </h3>
+              <p className="text-white/55 text-sm font-light max-w-xl leading-relaxed">
+                弁護士が次のアクションを取れる状態 — それ自体を納品物として設計しています。
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border-y border-white/10">
-            <article className="bg-[#020202] py-24 md:pr-12 group" tabIndex={0}>
-              <div className="mb-12 opacity-30 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
-                <FileText size={48} strokeWidth={1} className="text-white" aria-hidden="true" />
-              </div>
-              <h4 className="text-2xl text-white mb-6 tracking-tight font-noto">
-                特定報告書 & 開示請求テンプレート
-              </h4>
-              <p className="text-white/65 leading-relaxed font-light mb-8 max-w-sm">
-                どのCEXに、どのblock番号で、どのTXがKYCに直結するか。弁護士がレターヘッドを追加するだけで送付可能な開示請求ドラフト。
-              </p>
-              <div className="h-px w-full bg-white/10 group-hover:bg-white/40 group-focus:bg-white/40 transition-colors" />
-            </article>
-
-            <article className="bg-[#020202] py-24 md:pl-12 group" tabIndex={0}>
-              <div className="mb-12 opacity-30 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
-                <Scale size={48} strokeWidth={1} className="text-white" aria-hidden="true" />
-              </div>
-              <h4 className="text-2xl text-white mb-6 tracking-tight font-noto">
-                SHA256保全済み証拠パッケージ
-              </h4>
-              <p className="text-white/65 leading-relaxed font-light mb-8 max-w-sm">
-                全APIレスポンスをハッシュ化。UTCタイムスタンプ。方法論文書化で第三者再現可能。PDF +
-                CSV + DOCXで納品。
-              </p>
-              <div className="h-px w-full bg-white/10 group-hover:bg-white/40 group-focus:bg-white/40 transition-colors" />
-            </article>
+            {[
+              {
+                icon: <FileText size={48} strokeWidth={1} className="text-white" aria-hidden="true" />,
+                title: '開示請求テンプレート — そのまま送れる',
+                desc: 'CEX (KuCoin, Binance 等)、ブリッジ運営者 (Stargate/LayerZero, Across)、ミキサー関連組織宛のドラフトを納品。block 番号、トランザクションハッシュ、金額、タイムスタンプを記載済み。Abracadabra 案件では TC・Stargate・KuCoin 宛の 3 テンプレートを納品。',
+              },
+              {
+                icon: <UserSearch size={48} strokeWidth={1} className="text-white" aria-hidden="true" />,
+                title: '攻撃者プロファイル — 匿名を人物像に変える',
+                desc: 'タイムゾーン、ヒューマン/ボット分類、認知パターン、シリアル犯行歴を統合した攻撃者プロファイル。Yei Finance 案件では KuCoin への 0.035 ETH deposit (block 21,852,793) から KYC リンケージを特定。',
+              },
+              {
+                icon: <BarChart3 size={48} strokeWidth={1} className="text-white" aria-hidden="true" />,
+                title: '回収可能性トリアージ — 追加投資の判断材料',
+                desc: 'CEX リンケージの強度、資金の分散度、洗浄手法の複雑さ、法域の特定精度を総合評価。「追加の法的費用を投じるべきか」— 弁護士が依頼者に合理的な見通しを伝えるためのデータ。',
+              },
+              {
+                icon: <Scale size={48} strokeWidth={1} className="text-white" aria-hidden="true" />,
+                title: 'SHA256保全済み証拠パッケージ — 法廷品質',
+                desc: '全データを SHA256 ハッシュで保全、UTC タイムスタンプで記録、方法論を文書化し第三者が再現可能。納品: レポート (PDF) + トランザクションログ (CSV) + 開示請求テンプレート (DOCX)。',
+              },
+            ].map((item) => (
+              <article key={item.title} className="bg-[#020202] py-24 px-6 md:px-12 group" tabIndex={0}>
+                <div className="mb-12 opacity-30 group-hover:opacity-100 group-focus:opacity-100 transition-opacity">
+                  {item.icon}
+                </div>
+                <h4 className="text-2xl text-white mb-6 tracking-tight font-noto">
+                  {item.title}
+                </h4>
+                <p className="text-white/65 leading-relaxed font-light mb-8 max-w-sm">
+                  {item.desc}
+                </p>
+                <div className="h-px w-full bg-white/10 group-hover:bg-white/40 group-focus:bg-white/40 transition-colors" />
+              </article>
+            ))}
           </div>
         </section>
 
-        {/* ═══ SECTION 4: RESEARCH / SOCIAL PROOF ═══ */}
+        {/* ═══ SECTION 05: ADVANTAGE ═══ */}
+        <section
+          className="py-40 border-t border-white/5"
+          aria-labelledby="advantage-heading"
+        >
+          <div className="space-y-4 mb-16">
+            <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
+              05_Advantage
+            </h2>
+            <h3
+              id="advantage-heading"
+              className="text-4xl md:text-5xl text-white font-light tracking-tighter font-noto"
+            >
+              ツールの先にある調査官の分析。
+            </h3>
+            <p className="text-white/55 text-sm font-light max-w-2xl leading-relaxed">
+              Chainalysis や TRM Labs が "Unknown" と表示するアドレスの先 — そこが調査官の主戦場です。
+            </p>
+          </div>
+
+          <div className="space-y-px bg-white/5 border border-white/5 overflow-hidden">
+            {[
+              {
+                id: 'BEHAVIOR',
+                title: '行動プロファイリング',
+                detail:
+                  'TX 時系列からタイムゾーン推定。変動係数 (CV) でヒューマン/ボット分類。バッチサイズ認知パターン。Abracadabra: CV=1.978 でヒューマン確認、UTC+5/+6 と BASE-10 認知を特定。',
+              },
+              {
+                id: 'DISCOVERY',
+                title: '独自発見の実績',
+                detail:
+                  'KuCoin KYC リンケージ (block 21,852,793)、TC 制裁解除 4日相関、シリアルエクスプロイター 5件+/$20M+ 接続 — 全て CertiK/Halborn/ThreeSigma にない発見。',
+              },
+              {
+                id: 'TEMPLATE',
+                title: '開示請求テンプレート',
+                detail:
+                  'CEX・ブリッジ・ミキサー宛に block 番号、tx hash、金額を記載済み。法律事務所がレターヘッドを追加するだけ。Abracadabra では 3 テンプレート一括納品。',
+              },
+              {
+                id: 'EVIDENCE',
+                title: '法的証拠基準',
+                detail:
+                  'SHA256 ハッシュ保全。UTC タイムスタンプ。方法論文書化で第三者再現可能。証拠保全プロセスは evidence/README.md で公開。',
+              },
+              {
+                id: 'SPEED',
+                title: '48hで調査開始',
+                detail:
+                  '大手 2〜4 週間キュー待ちなし。NDA 締結後 48h 以内に調査開始。プロジェクトベース固定料金。アナリストと直接コミュニケーション。',
+              },
+            ].map((item) => (
+              <div
+                key={item.id}
+                className="group bg-[#020202] p-10 hover:bg-white/[0.02] transition-colors"
+                tabIndex={0}
+              >
+                <div className="flex gap-8 md:gap-12 items-baseline">
+                  <span className="text-[9px] font-mono text-white/35">
+                    {item.id}
+                  </span>
+                  <div>
+                    <h4 className="text-xl text-white/80 group-hover:text-white group-focus:text-white transition-colors mb-2 tracking-tight font-noto">
+                      {item.title}
+                    </h4>
+                    <p className="text-sm text-white/55 max-w-xl font-light leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ═══ SECTION 06: PUBLISHED RESEARCH ═══ */}
         <section
           id="research"
           className="py-40 border-t border-white/5"
@@ -645,7 +841,7 @@ function MainHomePage() {
         >
           <div className="space-y-4 mb-16">
             <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
-              04_Published_Research
+              06_Published_Research
             </h2>
             <h3 id="research-heading" className="text-4xl text-white font-light tracking-tight font-noto">
               公開リサーチ
@@ -707,22 +903,53 @@ function MainHomePage() {
           </div>
         </section>
 
-        {/* ═══ FAQ Section (V3: Added for SEO + Conversion) ═══ */}
+        {/* ═══ SECTION 08: FAQ ═══ */}
         <section className="py-40 border-t border-white/5" aria-labelledby="faq-heading">
           <div className="space-y-4 mb-16">
             <h2 className="text-[10px] font-mono tracking-[0.4em] uppercase text-white/50">
-              05_FAQ
+              07_FAQ
             </h2>
             <h3 id="faq-heading" className="text-4xl text-white font-light tracking-tight font-noto">
               よくある質問
             </h3>
+            <p className="text-white/55 text-sm font-light">
+              法律事務所・DeFi プロトコルからよくいただく質問。
+            </p>
           </div>
 
           <div className="space-y-px border border-white/5 bg-white/5">
             {[
               {
+                q: '費用はどのくらいですか？',
+                a: 'プロジェクトベースの固定料金制。案件の規模に応じて見積を提示。初回相談は無料。追加料金・月額契約不要。見積は NDA 締結・スコープ合意後 24h 以内。',
+              },
+              {
+                q: '成功報酬型の依頼は可能ですか？',
+                a: '基本的には着手金 + 成果報酬。案件の公益性や回収見込みに基づき柔軟に対応。まずは無料相談で案件概要をお聞かせください。',
+              },
+              {
                 q: '調査にはどのくらいの期間がかかりますか？',
-                a: 'NDA締結後48時間以内に調査を開始。初期トリアージは3-5営業日、完全な特定報告書は2-4週間で納品いたします。',
+                a: 'NDA 締結後 48h 以内に開始。単一チェーンで 1〜2 週間、マルチチェーン・シリアル犯行で 2〜4 週間。中間報告は週次。緊急対応可能。',
+              },
+              {
+                q: 'レポートは裁判で使えますか？',
+                a: '法的証拠基準を意識した設計。SHA256 保全、UTC タイムスタンプ、方法論文書化で第三者再現可能。最終的な証拠能力の判断は管轄裁判所と担当弁護士に委ねられます。',
+              },
+              {
+                q: '対応チェーンは？',
+                a: 'Ethereum、Arbitrum、Base、Optimism、Sei、EVM 互換チェーン。ブリッジ (Stargate, Across, Wormhole) のクロスチェーンデコードも対応。非 EVM は個別相談。',
+              },
+              {
+                q: '守秘義務はどうなりますか？',
+                a: '初回ヒアリング時に NDA 締結。調査内容、関連アドレス、レポート内容は一切公開しません。本サイトの事例は公開情報のみに基づく分析です。',
+              },
+              {
+                q: '開示請求テンプレートとは？',
+                a: 'CEX・ブリッジ・ミキサー宛の情報開示請求ドラフト。block 番号、tx hash、金額を記載済み。レターヘッドと管轄法の文言を追加するだけで送付可能。',
+              },
+              {
+                q: '海外の法律事務所からも依頼可能？',
+                a: 'はい。レポートは日本語・英語の両方で提供可能。法域の制限なし。非同期コミュニケーション対応。',
               },
               {
                 q: '契約の強要はありますか？',
@@ -762,7 +989,7 @@ function MainHomePage() {
           </div>
         </section>
 
-        {/* ═══ CTA (Minimalist) ═══ */}
+        {/* ═══ CONTACT ═══ */}
         <section
           id="contact"
           className="py-32 md:py-64"
@@ -779,8 +1006,8 @@ function MainHomePage() {
                 機密性の高い初期相談から開始します。
               </span>
             </h2>
-            <p className="text-[11px] font-mono text-white/45 max-w-sm mx-auto leading-relaxed">
-              初回相談は無料。契約の強要は一切ありません。NDA締結後48h以内に調査開始。
+            <p className="text-[11px] font-mono text-white/45 max-w-lg mx-auto leading-relaxed">
+              初回相談は無料です。インシデントの概要をお聞きし、「調査する価値があるか」を率直にお伝えします。守秘義務契約 (NDA) は初回で締結可能。機密性の高い内容は PGP 暗号化メールで対応。24h 以内に返信。
             </p>
           </div>
 
